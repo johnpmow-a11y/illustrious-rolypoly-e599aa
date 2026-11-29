@@ -1,0 +1,14 @@
+ALL ADS MANAGER — CURRENT VERIFICATION LIMITATIONS (2026-11-29)
+
+This file records remaining checks; it does not mean the entire project is production-certified.
+
+1. Voice Changer: customer Settings, chat conversion, preview-before-send, 800 purchased Money Coins atomic debit; free coins excluded, and free-to-customer admin conversion are implemented in source. Apply the Voice Changer migrations in SUPABASE_MIGRATIONS_ORDER.txt. The live VoiceChange key, available credits, and actual provider response/audio formats still need a real integration test. VoiceChange's published API schema does not guarantee gender metadata; the UI fails closed unless the connected provider returns at least seven explicitly gender-labelled male voices and seven female voices.
+2. Voice sample previews: sample TTS jobs are cached privately by voice ID. The first preview per voice consumes provider account credits; cached replays do not create another job. Preview never debits the customer ADS wallet.
+3. Shadow OTP SMS and temporary email: source integration and mocked tests exist. Real supplier number purchase, OTP delivery, cancellation, and refund semantics still require a controlled live test.
+4. 247Boostr, DanSMS, NexOTP, Paystack, GenFlo, media providers, and all other supplier-backed services require their real server-side keys and live account verification. Do not perform live purchases merely as a syntax test.
+5. WebRTC calls, incoming-call wake/ringtone behavior, push delivery while app is closed, avatar animation, camera/microphone behavior, and iOS/Android biometrics require physical-device tests. LiveKit must remain removed.
+6. Tools biometric gate: apply the WebAuthn migration only if its tables are absent. The app source must be tested on the exact target devices; platform authenticators may invoke the biometric or device verification method supported by the OS.
+7. Full-black edge-to-edge dashboard/profile/settings/chat styles and both enlarged robot image elements are implemented in source and have static selector checks. Actual iPhone/Android visual inspection is still required to confirm no device-specific clipping or safe-area gaps.
+8. No Netlify deployment was performed. The user deploys the final ZIP.
+
+Automated checks are not live provider, database, payment, or device tests. Do not describe the complete project as mistake-free or fully working until these remaining checks have passed.

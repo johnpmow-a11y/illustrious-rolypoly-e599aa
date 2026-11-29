@@ -1,0 +1,18 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const css=fs.readFileSync(new URL('../public/social.css',import.meta.url),'utf8');
+const ui=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+assert.match(ui,/class="aam-dashboard-stage"><img class="aam-dashboard-mascot"/);
+assert.match(ui,/class="aam-dashboard-mascot-upper"/);
+assert.match(css,/html,body\{min-height:100%;background:#000!important/);
+assert.match(css,/\.aam-dashboard-stage\{[^}]*height:auto!important;min-height:100dvh!important;overflow:visible!important/s);
+assert.match(css,/\.aam-dashboard-stage>\.aam-dashboard-mascot\{[^}]*width:54vw!important/);
+assert.match(css,/\.aam-dashboard-stage \.profile-head \.aam-dashboard-mascot-upper\{[^}]*width:54vw!important/);
+assert.match(css,/\.aam-dashboard-stage \.profile-head\{background:transparent!important\}/);
+assert.match(css,/\.aam-social-chat-screen,\.aam-chat-info-screen\{[^}]*position:fixed!important;inset:0!important/s);
+assert.match(css,/\.aam-social-chat-screen \.aam-social-chat-messages\{[^}]*background:#000!important/s);
+assert.match(css,/#aamSocialDock,#aamSocialToolsDock\{background:#050505!important/s);
+assert.match(css,/\.theme-swatch\{background:#080808!important/s);
+assert.match(css,/\.aam-status-viewer,\.aam-active-call-overlay[^\{]*\{background:#000!important/s);
+assert.match(css,/\.aam-profile-page\{[^}]*background:#000!important/s);
+assert.match(ui,/Verify with Face ID on iPhone or fingerprint on Android/);
+console.log('Dashboard black full-screen checks passed: both robot images retained and enlarged, dashboard scroll not clipped, profile/chat/info black and edge-to-edge.');

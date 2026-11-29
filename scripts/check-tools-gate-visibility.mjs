@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+const social = readFileSync(new URL('../public/social.js', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../public/social.css', import.meta.url), 'utf8');
+const migration = readFileSync(new URL('../supabase/migrations/20261128195000_aam_tools_webauthn.sql', import.meta.url), 'utf8');
+const profile = html.slice(html.indexOf('async function profile()'), html.indexOf('async function historyPage'));
+const services = html.slice(html.indexOf('function serviceButtons()'), html.indexOf('function carKeyCardArt'));
+assert.ok(profile.includes('toolBiometricGate(toolsServicesPage)'), 'Dashboard must expose a gated Tools entry');
+assert.ok(!profile.includes('${serviceButtons()}'), 'Service buttons must not be shown outside Tools');
+assert.ok(html.includes('function toolsServicesPage()'), 'Unified Tools page must exist');
+assert.ok(html.includes('if(!aamToolsGateOpen){toolBiometricGate(toolsServicesPage);return;}'), 'Direct Tools page access must be gated');
+assert.ok(html.includes('aamToolsGateOpen=false;if(!guard())return;'), 'Returning to Profile must re-lock Tools');
+assert.ok(social.includes('window.toolBiometricGate(()=>{if(typeof window.toolsServicesPage===\'function\')window.toolsServicesPage();})'), 'Bottom Tools launcher must require biometric verification');
+for (const label of ['PROFESSIONAL WORKING PICTURES','SOCIAL MEDIA ACCOUNTS','VPN PRODUCTS','SOCIAL MEDIA GROWTH','FACE SWAP · ₦3,950','CLOTHES CHANGER · ₦800','TEXT TO IMAGE · ₦300 / IMAGE','IMAGE TO VIDEO · ₦10,000','KISSING IMAGE · ₦500','CAR KEY DESIGNS','Individual Number 1','Individual Number 2','Individual Number 3']) assert.ok(services.includes(label), `Missing visible Tools button: ${label}`);
+assert.ok(css.includes('.tools-services-card .profile-buttons>.btn{display:flex!important;visibility:visible!important;opacity:1!important'), 'Tools buttons must be explicitly visible');
+assert.ok(migration.includes('aam_tools_webauthn_credentials') && migration.includes('aam_tools_webauthn_challenges'), 'Secure server-side credential and challenge tables must be defined');
+console.log('Tools gate, service-button placement, visibility styling, re-lock behavior and WebAuthn schema contracts passed.');

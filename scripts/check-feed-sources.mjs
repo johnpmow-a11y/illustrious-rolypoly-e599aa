@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const discovery=readFileSync(new URL('../netlify/functions/social-video-discovery.mjs',import.meta.url),'utf8');
+const ui=readFileSync(new URL('../public/social.js',import.meta.url),'utf8');
+assert.ok(discovery.includes("const INSTANCES=['https://sepiasearch.org','https://peertube2.cpy.re']"));
+assert.ok(discovery.includes("'AI generated short film'"));
+assert.ok(discovery.includes("'AI comedy skit'"));
+assert.ok(discovery.includes("forceRefresh=q.refresh==='1'"));
+assert.ok(discovery.includes('s-maxage=300'));
+assert.ok(!/dailymotion|youtube/i.test(discovery));
+assert.ok(discovery.includes("embedUrl.searchParams.set('peertubeLink','0')"));
+assert.ok(ui.includes('function discoveryCard('));
+assert.ok(ui.includes('aam-feed-action-rail'));
+assert.ok(ui.includes('social-video-discovery?mode=feed&limit=8&refresh=1'));
+assert.ok(ui.includes('Showing your available posts.'));
+assert.ok(!ui.includes('Dailymotion'));
+console.log('Home feed uses free PeerTube discovery for Nigerian, worldwide and AI short-form comedy; no Dailymotion/YouTube feed dependency or external link control.');
